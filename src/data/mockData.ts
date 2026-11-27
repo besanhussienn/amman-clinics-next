@@ -27,8 +27,8 @@ export const doctors = [
     price: 25,
     experienceYears:"12+ Years",
     clinicAddress:",Jabal AmmanAmman",
-    workingHours:"9 AM – 6 PM",
-    WorkingDays: "Saturday –Thursday",
+    availableDays: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    availableHours: ["09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"],
     bio:"Dr. Ahmed Al-Mansi is an experienced dentist specializing in general dentistry, cosmetic dentistry, dental implants, and preventive care. He is dedicated to providing high-quality dental treatments in a comfortable and friendly environment.",
     image:  "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600",
 },
@@ -45,7 +45,8 @@ export const doctors = [
     price: 30,
     experienceYears:"8+ Years",
     clinicAddress:"Abdoun Amman",
-    workingHours:"10 AM – 6 PM",
+    availableDays: ["Sunday", "Monday", "Tuesday", "Wednesday",],
+availableHours: ["10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"],
     bio:"Dr. Sarah Ahmad is a highly skilled dermatologist specializing in skin health, acne treatment, cosmetic dermatology, and anti-aging procedures. She is dedicated to providing personalized treatment plans using modern medical techniques to help patients achieve healthy, glowing skin.",
     image: "https://images.unsplash.com/photo-1594824813573-9785b0628291?w=500",
 }, {
@@ -59,7 +60,8 @@ export const doctors = [
     reviewsCount: 156,
     experienceYears:"4+ Years",
     clinicAddress:"Sweifieh Amman",
-    workingHours:"12PM - 8PM",
+availableDays: ["Saturday",  "Tuesday", "Wednesday", "Thursday","Friday"],
+availableHours: ["09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM", ]  ,
     price: 35,
     bio:"",
     status: "Available Today",
@@ -78,10 +80,22 @@ export const doctors = [
     price: 45,
     experienceYears:"9+ Years",
     clinicAddress:"Amman Sweifieh",
-    workingHours:"10AM- 10PM",
+    availableDays: ["Saturday", "Sunday", "Monday", "Tuesday"],
+availableHours: ["09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"],
     bio: "Dr. Ahmad Farhat is a dedicated cardiologist specializing in heart diseases, cardiovascular health, hypertension, and preventive cardiac care. He focuses on accurate diagnosis and personalized treatment plans to help patients maintain a healthy heart and improve their quality of life.",
     image: "",
 },
 
 ];
+export interface Booking {
+ id: string;
+doctorId: string;
+doctorName: string;
+ clinicAddress: string;
+  patientName: string;
+phone: string;
+  day: string;
+time: string;
+}
 
+export const bookings: Booking[] = [];

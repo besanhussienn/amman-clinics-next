@@ -1,8 +1,9 @@
 'use client';
+import {Suspense} from "react"
 import { useSearchParams } from "next/navigation";
 import SearchResults from "@/components/SearchResults";
 
-export default function SearchPage(){
+ function SearchContent(){
     const searchParams=useSearchParams();
     const selectedSpecialty=searchParams.get("specialty")||"";
     const selectedLocation = searchParams.get("location") || "";
@@ -15,4 +16,12 @@ export default function SearchPage(){
     />
         </div>
     )
+}
+
+export default function SearchPage() {
+    return (
+    <Suspense fallback={<div className="p-6">Loading...</div>}>
+        <SearchContent />
+    </Suspense>
+    );
 }
