@@ -1,7 +1,7 @@
 "use client";
 
 import { doctors } from "@/data/mockData";
-import { useEffect } from "react";
+import {useEffect } from "react";
 interface DoctorInfoProps {
 doctorId: string;
 onClose: () => void;
@@ -14,14 +14,13 @@ if (!doctor) {
 return null;
 }
 useEffect(() => {
-  const handleKeyDown = (e: KeyboardEvent) => {
+const handleKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Escape") {
-      onClose();
+    onClose();
     }
-  };
-
-  window.addEventListener("keydown", handleKeyDown);
-  return () => window.removeEventListener("keydown", handleKeyDown);
+};
+window.addEventListener("keydown", handleKeyDown);
+return () => window.removeEventListener("keydown", handleKeyDown);
 }, [onClose]);
 return (
 <div

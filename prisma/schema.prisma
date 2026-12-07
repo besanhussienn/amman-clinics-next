@@ -1,0 +1,60 @@
+// use prisma-8
+ enum Role {
+  PATIENT 
+  ADMIN 
+ }
+
+ enum BookingStatus{
+  PENDING
+  CONFIRMED
+  CANCELLED
+ }
+
+model User{
+  id        String    @id @onCreate(cuid(2))
+  name      String    
+  email     String    @unique
+  password  String?   
+  phone     String?
+  role      Role      @default(PATIENT)
+  bookings  Booking[] 
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @onUpdate(now())
+}
+
+model Doctor {
+  id              String    @id
+  name            String
+  specialtyId     String
+  specialtyName   String
+  locationId      String
+  locationName    String
+  rating          Float     @default(0)
+  reviewsCount    Int       @default(0)
+  price           Int
+  experienceYears String
+  clinicAddress   String
+  availableDays   String[]
+  availableHours  String[]
+  bio             String?
+  image           String?
+  status          String?
+  bookings        Booking[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @onUpdate(now())
+}
+
+model Booking{
+  id           String        @id @onCreate(cuid(2))
+  userId       String
+  user         User          @relation(fields: [userId],references:[id],onDelete:Cascade)
+  doctorId     String
+  doctor       Doctor        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patientName  String
+  phone        String
+  day          String
+  time         String
+  status       BookingStatus @default(PENDING)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @onUpdate(now())
+}
