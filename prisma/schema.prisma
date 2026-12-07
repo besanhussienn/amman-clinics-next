@@ -1,4 +1,10 @@
 // use prisma-8
+datasource db {
+  provider = "postgresql"
+}
+generator client {
+  provider ="prisma-client-js"
+}
  enum Role {
   PATIENT 
   ADMIN 
@@ -11,7 +17,7 @@
  }
 
 model User{
-  id        String    @id @onCreate(cuid(2))
+  id        String    @id@default(cuid())
   name      String    
   email     String    @unique
   password  String?   
@@ -19,7 +25,7 @@ model User{
   role      Role      @default(PATIENT)
   bookings  Booking[] 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @onUpdate(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Doctor {
@@ -41,11 +47,11 @@ model Doctor {
   status          String?
   bookings        Booking[]
   createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @onUpdate(now())
+  updatedAt       DateTime  @updatedAt
 }
 
 model Booking{
-  id           String        @id @onCreate(cuid(2))
+  id           String        @id @default(cuid())
   userId       String
   user         User          @relation(fields: [userId],references:[id],onDelete:Cascade)
   doctorId     String
@@ -56,5 +62,5 @@ model Booking{
   time         String
   status       BookingStatus @default(PENDING)
   createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @onUpdate(now())
+  updatedAt    DateTime      @updatedAt
 }
